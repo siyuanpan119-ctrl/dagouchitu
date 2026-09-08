@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  PrivacyInfo.xcprivacy —— App Store 要求的隐私清单（App privacy manifest）。
+
+  这份清单必须和 App 的实际行为逐条对得上，不能照抄模板：
+    · NSPrivacyTracking = false：没有任何广告/归因/跨 App 追踪，也没接任何三方 SDK。
+    · NSPrivacyTrackingDomains 空：App 不发任何网络请求（PhotoKit 从 iCloud 取原图
+      是系统自己的链路，不是 App 的域名）。
+    · NSPrivacyCollectedDataTypes 空：照片只在本机读取和显示，一张都不上传；
+      没有账号、没有日志上报、没有崩溃采集。相册权限用于"读 + 删"，
+      属于 App 的核心功能，不构成"数据收集"。
+    · NSPrivacyAccessedAPITypes：只声明真的调了的 required-reason API。
+      - UserDefaults（CA92.1）：设置项（音包 / 震动 / 分组上限 / 排序）+ 浏览进度，
+        全部只写本机、只给 App 自己读。见 SettingsStore.swift、ProgressStore.swift。
+      App 没用磁盘空间（volumeAvailableCapacity…）、文件时间戳、系统运行时间、
+      活跃键盘这几类 API，所以这里一条都不写 —— 多写等于给自己挖审核坑。
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

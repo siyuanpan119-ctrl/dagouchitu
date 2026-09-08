@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ===== Bundle 基础键 =====
+	     GENERATE_INFOPLIST_FILE = NO 时 Xcode 不会自动注入这些键，
+	     缺 CFBundleIdentifier 会导致安装报 "Missing bundle ID"（IXErrorDomain 13） -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<!-- 桌面显示名：产品定名「大狗吃图」（Bundle ID 保持 com.swipeclean.m1 不变，
+	     换 ID 会被系统当成另一个 App，用户已存的浏览进度/待删清单全丢） -->
+	<key>CFBundleDisplayName</key>
+	<string>大狗吃图</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+
+	<!-- 相册权限：PhotoKit 的 readWrite 授权用这一条文案 -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>大狗吃图需要读取相册来一张张过照片；滑动只会把照片放进待删清单，真正删除永远要你在系统弹窗里再确认一次。</string>
+
+	<!-- 关键：不写这一条，CADisplayLink 在 ProMotion 机型上会被锁在 60Hz，跟手会明显发涩 -->
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+
+	<!-- 竖屏专用（卡片堆与切开特效的所有参数都是按竖屏调的） -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+
+	<!-- 空的启动画面配置：纯黑底，启动瞬间不闪白 -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string></string>
+	</dict>
+
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	<!-- v17-19 后台把云端照片继续下到本机（用户：「只要 app 在前台或者还活跃在后台，
+	     就应该支持下载」）。两条都是"尽力而为"，UI 里一个字都不提：
+	       · processing = BGProcessingTask，系统在它认为合适时（通常插电、闲着）才唤起
+	       · identifier 必须和 DownloadWarmer.bgTaskID 一字不差，否则 register 时抛异常 -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>processing</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.swipeclean.m1.warm</string>
+	</array>
+
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+</dict>
+</plist>

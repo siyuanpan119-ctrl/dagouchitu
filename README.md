@@ -1,53 +1,48 @@
-# 大狗吃图 · 上架用的两个网页
+# 大狗吃图
 
-App Store 提交时有两个必填的网址，这两个文件正好各对应一个：
+一款用滑动手势整理 iPhone 相册的原生 iOS App。
 
-| 文件 | 对应 App Store 字段 | 用途 |
-|---|---|---|
-| `privacy.html` | **Privacy Policy URL（隐私政策网址）** | 硬性必填，没有过不了审 |
-| `index.html` | **Support URL（支持网址）** | 也是必填项，放 FAQ 和联系方式 |
+- 左右滑：把当前照片加入待删清单
+- 上滑：下一张
+- 下滑：回看上一张
+- 组末统一确认；真正删除必须再次经过 iOS 系统弹窗
+- 只展示达到清晰度要求的照片
+- 支持 iCloud 照片、离线续滑、Live Photo、双指缩放
+- Swift / SwiftUI + UIKit，iOS 17+，无第三方依赖
 
-## 先做一件事：填邮箱
+## 下载源码
 
-两个文件里各有一处 `【请把这里替换成你的联系邮箱】`（英文段落里是 `【replace with your contact email】`），换成你愿意公开的邮箱。审核会看这个字段，随便留个能收到信的就行。
-
-## 挂到 GitHub Pages（网页操作，不用命令行）
-
-1. 打开 https://github.com/new ，仓库名填 `dagouchitu`（或你喜欢的名字），选 **Public**（Pages 免费版必须公开仓库），点 Create。
-2. 在新仓库页面点 **uploading an existing file**，把 `index.html` 和 `privacy.html` 两个文件拖进去，Commit。
-3. 进 **Settings › Pages**，Source 选 `Deploy from a branch`，Branch 选 `main` + `/ (root)`，Save。
-4. 等 1~2 分钟，页面顶部会出现网址：
-   - 支持网址：`https://<你的用户名>.github.io/dagouchitu/`
-   - 隐私政策网址：`https://<你的用户名>.github.io/dagouchitu/privacy.html`
-5. 用手机打开这两个链接确认能正常显示（审核员会真的点开看）。
-
-## 如果你更习惯命令行
+- 网页右上角选择 **Code → Download ZIP**；或
+- 使用 Git 克隆：
 
 ```bash
-cd <这个目录>
-git init -b main
-git add index.html privacy.html
-git commit -m "大狗吃图：隐私政策与支持页"
-git remote add origin https://github.com/<你的用户名>/dagouchitu.git
-git push -u origin main
-# 然后同样去 Settings › Pages 打开 Pages
+git clone https://github.com/siyuanpan119-ctrl/dagouchitu.git
+cd dagouchitu/ios-app
+open SwipeClean.xcodeproj
 ```
 
-## 拿到网址之后告诉我
+首次运行时，在 Xcode 的 **Signing & Capabilities** 中选择你自己的开发团队。详细构建方法见 [`ios-app/README.md`](ios-app/README.md)。
 
-我需要这两个 URL 来做两件事：
+> 仓库提供的是源代码，不包含已签名的 IPA；安装到真机需要使用自己的 Apple ID 签名。
 
-1. 填进 App Store Connect 的 App 信息（提交时）；
-2. 在 App 内的「设置」里加一条「隐私政策」入口指向它（审核偏好，App 内可达比只在商店页放链接更稳）。
+## 目录
 
-## 内容说明
+```text
+.
+├── ios-app/       # 大狗吃图 iOS 源码
+├── index.html     # 支持与帮助页面
+└── privacy.html   # 隐私政策
+```
 
-隐私政策的核心事实（都和代码实际行为一致，没有编）：
+## 隐私与删除安全
 
-- 不收集任何个人信息，无服务器、无账号、无第三方 SDK；
-- 相册权限用于显示照片并让你逐张标记；
-- 删除由 iOS 系统确认弹窗完成，进「最近删除」30 天可恢复；
-- 网络只在照片因 iCloud「优化储存空间」不在本地时，由系统 Photos 框架向 Apple 请求；
-- 本地保存的只有「已处理照片的系统本地标识符」和你的偏好设置，可在设置里一键清除，卸载即删。
+- 照片只通过 Apple PhotoKit 在设备本地处理，不上传到开发者服务器；
+- 左右滑只会标记，不会立即删除照片；
+- 真正删除必须经过 iOS 系统确认弹窗；
+- 被删除的照片会进入系统“最近删除”，可在系统保留期内恢复。
 
-如果后面真接了崩溃诊断（比如 MetricKit），要回来改这一页，并同步更新 `PrivacyInfo.xcprivacy`。
+[支持与帮助](https://siyuanpan119-ctrl.github.io/dagouchitu/) · [隐私政策](https://siyuanpan119-ctrl.github.io/dagouchitu/privacy.html)
+
+## 许可证
+
+本仓库暂未附带开源许可证。
